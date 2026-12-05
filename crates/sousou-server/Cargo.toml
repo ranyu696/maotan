@@ -1,0 +1,37 @@
+[package]
+name = "sousou-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sousou"
+path = "src/main.rs"
+
+[[bin]]
+name = "mtproto-login"
+path = "src/bin/mtproto_login.rs"
+
+[dependencies]
+sousou-core.workspace = true
+sousou-storage.workspace = true
+sousou-algo.workspace = true
+sousou-index.workspace = true
+sousou-crawler.workspace = true
+sousou-bot.workspace = true
+sousou-admin.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+grammers-client.workspace = true
+grammers-mtsender.workspace = true
+grammers-session.workspace = true
+
+[dev-dependencies]
+axum.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+chrono.workspace = true

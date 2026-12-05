@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>猫探 · 热推流 (X-for-Telegram)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #000000;
+    --card: #0a0d12;
+    --border: #2f3336;
+    --text: #e7e9ea;
+    --muted: #71767b;
+    --blue: #1d9bf0;
+    --pink: #f91880;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 620px;
+    margin: 0 auto;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    min-height: 100vh;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.84);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 8px;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-pill {
+    flex: 1;
+    max-width: 280px;
+    background: #202327;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--text);
+    padding: 7px 14px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-pill:focus { border-color: var(--blue); background: #000; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+  .tab {
+    padding: 12px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    position: relative;
+  }
+  .tab.active { color: var(--text); font-weight: 700; }
+  .tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 28%; right: 28%;
+    height: 4px;
+    background: var(--blue);
+    border-radius: 99px;
+  }
+  .post {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+  .post:hover { background: rgba(255,255,255,0.02); }
+  .post-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .author {
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .verified { color: var(--blue); font-size: 12px; }
+  .handle { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .promoted { color: var(--amber); font-size: 11.5px; font-weight: 700; }
+  .post-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; }
+  .post-body { font-size: 13.5px; color: #d1d5db; line-height: 1.48; margin-bottom: 10px; }
+  .media-card {
+    background: linear-gradient(145deg, #16181c, #0f172a);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 16px;
+    text-align: center;
+    position: relative;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .play-btn {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 6px;
+    box-shadow: 0 4px 16px rgba(29, 155, 240, 0.4);
+  }
+  .media-badges {
+    position: absolute;
+    bottom: 10px; left: 10px; right: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-family: monospace;
+  }
+  .mbadge {
+    background: rgba(0, 0, 0, 0.78);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding-top: 4px;
+  }
+  .act-btn {
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 8px;
+    border-radius: 99px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .act-btn:hover { background: rgba(29,155,240,0.12); color: var(--blue); }
+  .act-btn.liked { color: var(--pink); font-weight: 700; }
+  .open-tg {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 48px 20px; font-size: 14px; }
+  button.tab { font: inherit; background: none; border: 0; color: inherit; }
+  .media-hint { font-size: 12px; color: #94a3b8; }
+  .act-btn { font: inherit; background: none; border: 0; color: inherit; }
+  .media-card { width: 100%; font: inherit; color: inherit; text-align: center; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand-row">
+    <div class="logo">🐱 猫探</div>
+    <input class="search-pill" id="q-box" type="search" enterkeyhint="search" aria-label="搜索" placeholder="搜番号 / 频道 / 资源 (回车即搜)..." />
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="foryou" role="tab" aria-selected="true">为你推荐</button>
+    <button type="button" class="tab" data-tab="video" role="tab" aria-selected="false">🎬 纯享长片</button>
+    <button type="button" class="tab" data-tab="hot" role="tab" aria-selected="false">🔥 24h 热榜</button>
+  </div>
+</div>
+
+<main id="timeline" aria-live="polite"></main>
+<script src="/feed.js"></script>
+</body>
+</html>

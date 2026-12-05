@@ -1,0 +1,22 @@
+[package]
+name = "sousou-admin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sousou-core.workspace = true
+sousou-algo.workspace = true
+sousou-index.workspace = true
+sousou-crawler.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+url.workspace = true
+hex.workspace = true
+sha2.workspace = true

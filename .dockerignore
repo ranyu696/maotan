@@ -1,0 +1,7 @@
+/target
+/data
+.git
+.env
+*.session
+*.session-journal
+.DS_Store

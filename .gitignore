@@ -1,0 +1,7 @@
+/target
+/data
+*.session
+*.session-journal
+.env
+.DS_Store
+*.onnx

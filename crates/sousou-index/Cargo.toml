@@ -1,0 +1,23 @@
+[package]
+name = "sousou-index"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sousou-core.workspace = true
+sousou-algo.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+dashmap.workspace = true
+parking_lot.workspace = true
+tantivy.workspace = true
+jieba-rs.workspace = true
+fastembed.workspace = true
+reqwest.workspace = true
+sha2.workspace = true
+tracing.workspace = true

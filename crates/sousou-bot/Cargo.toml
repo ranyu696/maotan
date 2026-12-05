@@ -1,0 +1,19 @@
+[package]
+name = "sousou-bot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sousou-core.workspace = true
+sousou-algo.workspace = true
+sousou-index.workspace = true
+sousou-crawler.workspace = true
+tokio.workspace = true
+teloxide.workspace = true
+dashmap.workspace = true
+sha2.workspace = true
+hex.workspace = true
+url.workspace = true
+chrono.workspace = true
+tracing.workspace = true
